@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>data-profiler</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--chip:#eef2ff;--chip-fg:#3730a3;--risk:#b91c1c;--risk-bg:#fef2f2;--risk-line:#fca5a5;--ok:#047857;--code:#f3f4f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1120;--panel:#111827;--fg:#e5e7eb;--muted:#9ca3af;--line:#1f2937;--accent:#93c5fd;--chip:#1e1b4b;--chip-fg:#c7d2fe;--risk:#fca5a5;--risk-bg:#2a1414;--risk-line:#7f1d1d;--ok:#34d399;--code:#0f172a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14.5px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline;background:var(--panel)}
+header b{font-size:16px}header .sub{color:var(--muted);font-size:13px}header .right{margin-left:auto;font-size:12px;color:var(--muted)}
+.wrap{display:grid;grid-template-columns:280px 1fr;min-height:calc(100vh - 49px)}
+aside{border-right:1px solid var(--line);padding:14px;background:var(--panel)}
+aside h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.ds{display:block;width:100%;text-align:left;border:1px solid var(--line);background:transparent;color:inherit;border-radius:9px;padding:10px 11px;margin-bottom:9px;cursor:pointer}
+.ds:hover{border-color:var(--accent)}.ds.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.ds .n{font-weight:600;font-family:ui-monospace,Menlo,monospace}.ds .b{color:var(--muted);font-size:12.5px;margin-top:3px}
+main{padding:20px 24px;max-width:960px}
+.hint{color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:16px}
+.card h3{margin:0 0 10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.stat{display:flex;gap:16px;flex-wrap:wrap}.stat div{font-size:13px}.stat b{font-size:20px;display:block}
+.chip{display:inline-block;background:var(--chip);color:var(--chip-fg);border-radius:999px;padding:2px 9px;font-size:12px;margin:0 6px 6px 0}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+td.sens{color:var(--risk);font-weight:600}
+ul{margin:4px 0;padding-left:18px}li{margin:3px 0}
+.sensbox{background:var(--risk-bg);border:1px solid var(--risk-line);border-radius:11px;padding:14px 16px;margin-bottom:16px}
+.sensbox h3{color:var(--risk)}
+.sensrow{padding:8px 0;border-top:1px solid var(--risk-line)}.sensrow:first-of-type{border-top:0}
+.rec{display:inline-block;border-radius:6px;padding:1px 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.rec.drop{background:var(--risk);color:#fff}.rec.mask{background:#b45309;color:#fff}.rec.review{background:var(--muted);color:#fff}
+.narr{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:4px 20px 14px}
+.narr h1{font-size:20px}.narr h2{font-size:15px;margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+.narr table{margin:8px 0}.narr code{background:var(--code);padding:1px 5px;border-radius:5px}
+.tag{font-size:11px;color:var(--muted)}
+.paste textarea{width:100%;min-height:120px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:10px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+.paste .row{display:flex;gap:10px;align-items:center;margin-top:8px}
+.paste button,.paste select{border:1px solid var(--line);background:var(--panel);color:inherit;border-radius:8px;padding:7px 12px;cursor:pointer;font:inherit}
+.paste button{background:var(--accent);color:#fff;border-color:var(--accent)}
+.loading{padding:40px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <b>data-profiler</b>
+  <span class="sub">Understand a messy data dump — schema, quality, and PII — without it leaving the laptop.</span>
+  <span class="right" id="meta">deterministic profile · model-free narrative · nothing uploaded</span>
+</header>
+<div class="wrap">
+  <aside>
+    <h2>Sample datasets</h2>
+    <div id="datasets"><div class="hint">loading…</div></div>
+    <h2 style="margin-top:18px">Paste your own</h2>
+    <div class="paste">
+      <textarea id="paste" placeholder="Paste CSV or JSON (array of objects) here…"></textarea>
+      <div class="row">
+        <select id="fmt"><option value="csv">CSV</option><option value="json">JSON</option></select>
+        <button id="run">Profile it</button>
+      </div>
+      <p class="hint" style="font-size:12px;margin-top:10px">Stays on your machine. Sensitive values are flagged and redacted — never shown.</p>
+    </div>
+  </aside>
+  <main id="main">
+    <p class="hint">Pick a sample dataset on the left, or paste your own CSV/JSON, to see its profile: schema, data-quality issues, and the sensitive columns to mask before the data goes anywhere.</p>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

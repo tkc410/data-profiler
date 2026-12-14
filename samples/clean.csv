@@ -1,0 +1,13 @@
+sku,category,units_sold,unit_price,in_stock,added_on
+WID-001,widgets,120,4.99,true,2024-01-05
+WID-002,widgets,88,5.49,true,2024-01-06
+GAD-010,gadgets,54,12.00,false,2024-01-11
+GAD-011,gadgets,61,11.50,true,2024-01-12
+GIZ-100,gizmos,33,19.99,true,2024-02-01
+GIZ-101,gizmos,27,21.00,false,2024-02-02
+WID-003,widgets,142,4.75,true,2024-02-14
+GAD-012,gadgets,49,13.25,true,2024-03-03
+GIZ-102,gizmos,38,18.50,true,2024-03-09
+WID-004,widgets,95,5.10,false,2024-03-18
+GAD-013,gadgets,72,12.80,true,2024-04-02
+GIZ-103,gizmos,41,20.25,true,2024-04-20

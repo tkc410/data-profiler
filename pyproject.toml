@@ -1,0 +1,18 @@
+[project]
+name = "data-profiler"
+version = "0.1.0"
+description = "Profile a messy customer data dump (CSV/JSON) locally: schema, data quality, and a PII/sensitive flag per column — without the data leaving the laptop."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

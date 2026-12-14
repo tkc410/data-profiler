@@ -1,0 +1,22 @@
+[
+  {"event_id": "evt_0001", "timestamp": "2024-06-01T09:14:22Z", "user_id": 1001, "device_id": "dev-7a1f9c", "ip_address": "192.0.2.14", "action": "login", "context": {"app": "web", "version": "3.2.1"}},
+  {"event_id": "evt_0002", "timestamp": "2024-06-01T09:15:03Z", "user_id": 1001, "device_id": "dev-7a1f9c", "ip_address": "192.0.2.14", "action": "view_dashboard", "context": {"app": "web", "version": "3.2.1"}},
+  {"event_id": "evt_0003", "timestamp": "2024-06-01T10:02:47Z", "user_id": 1002, "device_id": "dev-3b8e21", "ip_address": "198.51.100.23", "action": "login", "context": {"app": "ios", "version": "2.9.0"}},
+  {"event_id": "evt_0004", "timestamp": "2024-06-01T10:05:19Z", "user_id": 1002, "device_id": "dev-3b8e21", "ip_address": "198.51.100.23", "action": "export_report", "context": {"app": "ios", "version": "2.9.0"}},
+  {"event_id": "evt_0005", "timestamp": "2024-06-01T11:31:08Z", "user_id": 1003, "device_id": "dev-c40d55", "ip_address": "203.0.113.77", "action": "login", "context": {"app": "web", "version": "3.2.1"}},
+  {"event_id": "evt_0006", "timestamp": "2024-06-01T11:33:44Z", "user_id": 1003, "device_id": "dev-c40d55", "ip_address": "203.0.113.77", "action": "update_profile", "context": {"app": "web", "version": "3.2.1"}},
+  {"event_id": "evt_0007", "timestamp": "2024-06-01T12:48:12Z", "user_id": 1004, "device_id": "dev-9f2a07", "ip_address": "192.0.2.201", "action": "login", "context": {"app": "android", "version": "2.9.0"}},
+  {"event_id": "evt_0008", "timestamp": "2024-06-01T12:52:36Z", "user_id": 1004, "device_id": "dev-9f2a07", "ip_address": "192.0.2.201", "action": "view_dashboard", "context": {"app": "android", "version": "2.9.0"}},
+  {"event_id": "evt_0009", "timestamp": "2024-06-01T13:20:59Z", "user_id": 1005, "device_id": "dev-18b6e3", "ip_address": "198.51.100.140", "action": "login", "context": {"app": "web", "version": "3.2.0"}},
+  {"event_id": "evt_0010", "timestamp": "2024-06-01T13:24:11Z", "user_id": 1005, "device_id": "dev-18b6e3", "ip_address": "198.51.100.140", "action": "export_report", "context": {"app": "web", "version": "3.2.0"}},
+  {"event_id": "evt_0011", "timestamp": "2024-06-01T14:07:30Z", "user_id": 1006, "device_id": "dev-61ca9d", "ip_address": "203.0.113.5", "action": "login", "context": {"app": "ios", "version": "2.9.0"}},
+  {"event_id": "evt_0012", "timestamp": "2024-06-01T14:09:58Z", "user_id": 1006, "device_id": "dev-61ca9d", "ip_address": "203.0.113.5", "action": "update_profile", "context": {"app": "ios", "version": "2.9.0"}},
+  {"event_id": "evt_0013", "timestamp": "2024-06-01T15:41:03Z", "user_id": 1007, "device_id": "dev-2d77f0", "ip_address": "192.0.2.88", "action": "login", "context": {"app": "web", "version": "3.2.1"}},
+  {"event_id": "evt_0014", "timestamp": "2024-06-01T15:44:27Z", "user_id": 1007, "device_id": "dev-2d77f0", "ip_address": "192.0.2.88", "action": "view_dashboard", "context": {"app": "web", "version": "3.2.1"}},
+  {"event_id": "evt_0015", "timestamp": "2024-06-01T16:18:49Z", "user_id": 1008, "device_id": "dev-aa3c12", "ip_address": "198.51.100.202", "action": "login", "context": {"app": "android", "version": "2.9.1"}},
+  {"event_id": "evt_0016", "timestamp": "2024-06-01T16:22:05Z", "user_id": 1008, "device_id": "dev-aa3c12", "ip_address": "198.51.100.202", "action": "export_report", "context": {"app": "android", "version": "2.9.1"}},
+  {"event_id": "evt_0017", "timestamp": "2024-06-01T17:03:38Z", "user_id": 1009, "device_id": "dev-5e90b4", "ip_address": "203.0.113.150", "action": "login", "context": {"app": "web", "version": "3.2.1"}},
+  {"event_id": "evt_0018", "timestamp": "2024-06-01T17:06:52Z", "user_id": 1009, "device_id": "dev-5e90b4", "ip_address": "203.0.113.150", "action": "view_dashboard", "context": {"app": "web", "version": "3.2.1"}},
+  {"event_id": "evt_0019", "timestamp": "2024-06-01T18:29:14Z", "user_id": 1010, "device_id": "dev-70f8aa", "ip_address": "192.0.2.33", "action": "login", "context": {"app": "ios", "version": "2.9.1"}},
+  {"event_id": "evt_0020", "timestamp": "2024-06-01T18:31:40Z", "user_id": 1010, "device_id": "dev-70f8aa", "ip_address": "192.0.2.33", "action": "logout", "context": {"app": "ios", "version": "2.9.1"}}
+]
